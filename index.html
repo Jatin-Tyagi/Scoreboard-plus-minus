@@ -24,46 +24,48 @@
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.4}
-main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
-h1{font-size:1.5rem;margin:4px 0 14px;font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px}
-h2{font-size:1.05rem;margin:0 0 10px;font-family:Georgia,serif}
-.felt{background:var(--felt);color:var(--felt-ink);border-radius:18px;padding:14px}
+main{max-width:640px;margin:0 auto;padding:10px 12px 28px}
+h1{font-size:1.25rem;margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px}
+h2{font-size:1.05rem;margin:0 0 8px;font-family:Georgia,serif}
+.felt{background:var(--felt);color:var(--felt-ink);border-radius:18px;padding:10px}
 .totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tot{text-align:center;min-width:0}
 .tot input{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(244,241,230,.35);color:inherit;text-align:center;font:inherit;font-size:.95rem;padding:2px 0}
 .tot input:focus{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
-.tot .n{font-family:Georgia,serif;font-size:1.9rem;font-weight:700;margin-top:6px}
+.tot .n{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;margin-top:2px}
 .tot .lead{color:var(--gold)}
-.goal{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.9rem}.goal input{width:64px;padding:5px;border-radius:8px;border:1px solid rgba(244,241,230,.5);background:transparent;color:inherit;font:inherit;text-align:center}.goal-hint{text-align:center;font-size:.8rem;opacity:.8;margin:8px 0 0}.win{background:var(--gold);color:#1a1405;border-radius:12px;padding:14px;font-weight:700;text-align:center;font-size:1.05rem;margin-bottom:6px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
-.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.goal{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.9rem}.goal input{width:64px;padding:5px;border-radius:8px;border:1px solid rgba(244,241,230,.5);background:transparent;color:inherit;font:inherit;text-align:center}.goal-hint{text-align:center;font-size:.8rem;opacity:.8;margin:4px 0 0}.win{background:var(--gold);color:#1a1405;border-radius:12px;padding:14px;font-weight:700;text-align:center;font-size:1.05rem;margin-bottom:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
 .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.2rem;cursor:pointer}
-.step output{min-width:28px;text-align:center;font-size:1.25rem;font-weight:700}
-.sl{grid-column:1/-1;display:flex;align-items:center;gap:12px}.sl input{flex:1;min-width:0;height:32px;accent-color:var(--felt);cursor:pointer}.sl output{min-width:34px;text-align:center;font-size:1.3rem;font-weight:700;font-family:Georgia,serif}
-.bl{margin-top:4px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:4px 10px;font:inherit;font-size:.78rem;cursor:pointer}.bl.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}.sl input:disabled{opacity:.5;cursor:not-allowed}
+.step{display:flex;align-items:center;gap:4px}
+.lf{min-width:0}.step button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.2rem;cursor:pointer}
+.step output{min-width:22px;text-align:center;font-size:1.15rem;font-weight:700}
+.sl{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.step button:disabled{opacity:.4;cursor:not-allowed}
+.bl{margin-top:2px;border:1px solid var(--line);background:var(--bg);color:var(--mute);border-radius:999px;padding:2px 8px;font:inherit;font-size:.72rem;cursor:pointer}.bl.on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}.sl input:disabled{opacity:.5;cursor:not-allowed}
 .bl:disabled{opacity:.4;cursor:not-allowed}
-.suits{display:flex;align-items:center;gap:8px;margin-bottom:8px}.suits .sl-label{font-size:.85rem;color:var(--mute);flex:1}.su{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.5rem;cursor:pointer;line-height:1}.su.red{color:var(--loss)}.su.on{background:var(--felt);border-color:var(--felt);color:var(--felt-ink)}.su.red.on{color:#ffd3cd}
+.suits{display:flex;align-items:center;gap:8px;margin-bottom:8px}.suits .sl-label{font-size:.85rem;color:var(--mute);flex:1}.su{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1.5rem;cursor:pointer;line-height:1}.su.red{color:var(--loss)}.su.on{background:var(--felt);border-color:var(--felt);color:var(--felt-ink)}.su.red.on{color:#ffd3cd}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}.ov[hidden]{display:none}.dlg{background:var(--panel);color:var(--ink);border-radius:16px;padding:20px;max-width:340px;width:100%;border:1px solid var(--line)}.dlg h3{margin:0 0 6px;font-family:Georgia,serif;font-size:1.15rem}.dlg p{margin:0 0 16px;color:var(--mute)}.dlg .btns{display:flex;gap:10px}.dlg button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}.dlg button.danger{background:#b3261e;border-color:#b3261e;color:#fff;font-weight:700}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.rh h2{margin:0}.mini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.bd{height:1.3rem;font-size:1.1rem;line-height:1.3rem}
 .mm{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.mm button{border:0;background:var(--bg);color:var(--mute);padding:9px 11px;font:inherit;font-size:.85rem;cursor:pointer}
+.mm button{border:0;background:var(--bg);color:var(--mute);padding:7px 8px;font:inherit;font-size:.8rem;cursor:pointer}
 .mm button.on.yes{background:var(--gain);color:#fff}
 .mm button.on.no{background:var(--loss);color:#fff}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.primary{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:var(--felt);color:var(--felt-ink);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+.primary{width:100%;margin-top:8px;padding:11px;border:0;border-radius:12px;background:var(--felt);color:var(--felt-ink);font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
 .primary:disabled{opacity:.45;cursor:not-allowed}
-.hint{color:var(--mute);font-size:.85rem;margin:8px 0 0}
+.hint{color:var(--mute);font-size:.8rem;margin:6px 0 0}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{padding:7px 4px;text-align:center;border-top:1px solid var(--line)}
+th,td{padding:5px 4px;text-align:center;border-top:1px solid var(--line)}
 th{font-weight:700;border-top:0}
 td:first-child,th:first-child{text-align:left;color:var(--mute)}
 .pos{color:var(--gain);font-weight:700}.neg{color:var(--loss);font-weight:700}
-.tools{display:flex;gap:10px;margin-top:14px}
+.tools{display:flex;gap:8px;margin-top:10px}
 .tools{flex-wrap:wrap}.tools button:disabled{opacity:.45;cursor:not-allowed}#shareBox{width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;padding:10px}
-.tools button{flex:1 1 30%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+.tools button{flex:1 1 30%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -76,12 +78,12 @@ td:first-child,th:first-child{text-align:left;color:var(--mute)}
   </section>
 
   <section class="card" aria-labelledby="rt">
-    <h2 id="rt">Round 1</h2>
+    <div class="rh"><h2 id="rt">Round 1</h2><button id="rb" class="mini">Reset bids</button></div>
     <div class="suits" id="suits" role="group" aria-label="Dominant suit"></div>
     <div id="banner"></div>
     <div id="round"></div>
     <button class="primary" id="add" disabled>Add round to scores</button>
-    <p class="hint" id="hint">Set each bid, then mark Made or Missed for all four players.</p>
+    <p class="hint" id="hint">Pick the dominant suit, then mark Made or Missed for all four players.</p>
   </section>
 
   <section class="card" id="histCard" hidden>
@@ -122,9 +124,9 @@ td:first-child,th:first-child{text-align:left;color:var(--mute)}
     return null;
   }
   function render(){
-    var t=totals(),max=Math.max.apply(null,t);
+    var t=totals(),max=Math.max.apply(null,t),lc=t.filter(function(v){return v===max;}).length,ld=function(i){return S.rounds.length>0&&t[i]===max;};
     document.getElementById("totals").innerHTML=S.names.map(function(n,i){
-      return '<div class="tot"><input aria-label="Player '+(i+1)+' name" data-i="'+i+'" value="'+n.replace(/"/g,"&quot;")+'" maxlength="12">'+
+      return '<div class="tot"><div class="bd"'+(ld(i)?' role="img" aria-label="'+(lc===1?"Leader":"Tied for the lead")+'"':"")+'>'+(ld(i)?(lc===1?"👑":"⚡"):"")+'</div><input aria-label="Player '+(i+1)+' name" data-i="'+i+'" value="'+n.replace(/"/g,"&quot;")+'" maxlength="12">'+
         '<div class="n'+(S.rounds.length&&t[i]===max?" lead":"")+'">'+t[i]+'</div></div>';
     }).join("");
     var w=win();
@@ -132,18 +134,19 @@ td:first-child,th:first-child{text-align:left;color:var(--mute)}
     document.getElementById("rt").textContent=w?"Game over":"Round "+(S.rounds.length+1);
     document.getElementById("banner").innerHTML=w?'<div class="win">🏆 '+w.who.map(function(i){return esc(S.names[i]);}).join(" & ")+(w.who.length>1?" tie":" wins")+' with '+w.score+' points in round '+(w.round+1)+'</div>':"";
     document.getElementById("round").hidden=!!w;
+    document.getElementById("rb").hidden=!!w;
     var SU=[["♠","Spades"],["♥","Hearts"],["♦","Diamonds"],["♣","Clubs"]];
-    document.getElementById("suits").innerHTML='<span class="sl-label">Dominant suit</span>'+SU.map(function(x){return '<button class="su'+(S.trump===x[0]?" on":"")+(x[0]==="♥"||x[0]==="♦"?" red":"")+'" data-su="'+x[0]+'" aria-pressed="'+(S.trump===x[0])+'" aria-label="'+x[1]+'">'+x[0]+'</button>';}).join("");
+    document.getElementById("suits").innerHTML='<span class="sl-label">Dominant suit (required)</span>'+SU.map(function(x){return '<button class="su'+(S.trump===x[0]?" on":"")+(x[0]==="♥"||x[0]==="♦"?" red":"")+'" data-su="'+x[0]+'" aria-pressed="'+(S.trump===x[0])+'" aria-label="'+x[1]+'">'+x[0]+'</button>';}).join("");
     document.getElementById("suits").hidden=!!w;
     document.getElementById("round").innerHTML=S.names.map(function(n,i){
-      var m=S.made[i],other=S.blind.some(function(x,j){return x&&j!==i;});
-      return '<div class="row"><div><div class="nm">'+esc(n)+'</div><button class="bl'+(S.blind[i]?" on":"")+'" data-bl="'+i+'"'+(other?" disabled":"")+'>🙈 Called blind</button></div>'+
-        ''+
-        '<div class="mm"><button class="yes'+(m===true?" on":"")+'" data-m="'+i+'" data-v="1">Made</button><button class="no'+(m===false?" on":"")+'" data-m="'+i+'" data-v="0">Missed</button></div><div class="sl"><input type="range" min="2" max="13" step="1" value="'+S.bids[i]+'" data-s="'+i+'"'+(S.blind[i]?" disabled":"")+' aria-label="Bid for '+esc(n)+'"><output>'+S.bids[i]+'</output></div></div>';
+      var m=S.made[i],other=S.blind.some(function(x,j){return x&&j!==i;}),d=S.blind[i]?" disabled":"";
+      return '<div class="row"><div class="lf"><div class="nm">'+esc(n)+'</div><button class="bl'+(S.blind[i]?" on":"")+'" data-bl="'+i+'"'+(other?" disabled":"")+'>🙈 Called blind</button></div>'+
+        '<div class="step"><button data-b="'+i+'" data-d="-1"'+d+' aria-label="Lower bid for '+esc(n)+'">−</button><output>'+S.bids[i]+'</output><button data-b="'+i+'" data-d="1"'+d+' aria-label="Raise bid for '+esc(n)+'">+</button></div>'+
+        '<div class="mm"><button class="yes'+(m===true?" on":"")+'" data-m="'+i+'" data-v="1">Made</button><button class="no'+(m===false?" on":"")+'" data-m="'+i+'" data-v="0">Missed</button></div></div>';
     }).join("");
     var ready=S.made.every(function(x){return x!==null;});
-    document.getElementById("add").disabled=!ready||!!w;
-    document.getElementById("hint").textContent=w?"Undo the last round or start a new game.":ready?"Made adds the bid. Missed puts a minus in front of it. Called blind locks the bid at 5, and Made gives +10. Only one player can call blind each round.":"Set each bid, then mark Made or Missed for all four players.";
+    document.getElementById("add").disabled=!ready||!S.trump||!!w;
+    document.getElementById("hint").textContent=w?"Undo the last round or start a new game.":(ready&&S.trump)?"Made adds the bid. Missed puts a minus in front of it. Called blind locks the bid at 5, and Made gives +10. Only one player can call blind each round.":(!S.trump?"Pick the dominant suit before adding the round.":"Mark Made or Missed for all four players.");
     var hc=document.getElementById("histCard");hc.hidden=!S.rounds.length;
     if(S.rounds.length){
       var h='<tr><th>Round</th>'+S.names.map(function(n){return "<th>"+esc(n)+"</th>";}).join("")+"</tr>";
@@ -178,11 +181,12 @@ td:first-child,th:first-child{text-align:left;color:var(--mute)}
   }
   document.addEventListener("click",function(e){
     var b=e.target.closest("button");if(!b)return;
-    if(b.dataset.b!==undefined){var i=+b.dataset.b;S.bids[i]=Math.min(13,Math.max(1,S.bids[i]+ +b.dataset.d));}
+    if(b.dataset.b!==undefined){var i=+b.dataset.b;S.bids[i]=Math.min(13,Math.max(2,S.bids[i]+ +b.dataset.d));}
     else if(b.dataset.m!==undefined){S.made[+b.dataset.m]=b.dataset.v==="1";}
+    else if(b.id==="rb"){S.bids=[2,2,2,2];S.made=[null,null,null,null];S.blind=[false,false,false,false];}
     else if(b.dataset.su!==undefined){S.trump=S.trump===b.dataset.su?null:b.dataset.su;}
     else if(b.dataset.bl!==undefined){var k=+b.dataset.bl;if(S.blind.some(function(x,j){return x&&j!==k;}))return;S.blind[k]=!S.blind[k];if(S.blind[k])S.bids[k]=5;}
-    else if(b.id==="add"){if(win())return;S.rounds.push({bids:S.bids.slice(),made:S.made.slice(),blind:S.blind.slice(),trump:S.trump});S.made=[null,null,null,null];S.blind=[false,false,false,false];S.trump=null;}
+    else if(b.id==="add"){if(win())return;S.rounds.push({bids:S.bids.slice(),made:S.made.slice(),blind:S.blind.slice(),trump:S.trump});S.made=[null,null,null,null];S.blind=[false,false,false,false];S.trump=null;S.bids=[2,2,2,2];}
     else if(b.id==="undo"){var r=S.rounds.pop();if(r){S.bids=r.bids;S.made=r.made;S.blind=r.blind||[false,false,false,false];S.trump=r.trump||null;}}
     else if(b.id==="reset"){document.getElementById("ov").hidden=false;document.getElementById("noNew").focus();return;}
     else if(b.id==="noNew"){document.getElementById("ov").hidden=true;return;}
